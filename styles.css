@@ -1,0 +1,274 @@
+/* ===========================
+   Global Styles
+   =========================== */
+:root {
+  --nav-h: 64px; /* Adjust if nav bar is taller/shorter */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  font-family: "Source Sans 3", Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: #f5f7fa;
+  color: #222;
+  margin: 0;
+  padding-top: var(--nav-h); /* push content below fixed nav */
+}
+
+/* ===========================
+   Typography
+   =========================== */
+h1, h2, h3 {
+  font-family: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(
+    270deg,
+    hsl(0, 0%, 100%),
+    hsl(0, 0%, 50%),
+    hsl(0, 0%, 0%)
+  );
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  animation: gradientShift 5s ease infinite;
+  transition: background-color 0.3s ease;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  border-bottom: 2px solid #0077b6;
+  display: inline-block;
+  padding-bottom: 0.2rem;
+  position: static; /* reset stacking */
+  z-index: auto;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  position: static; /* reset stacking */
+  z-index: auto;
+}
+
+p, li {
+  font-size: 1rem;
+  margin: 0.4rem 0;
+}
+
+/* ===========================
+   Header + Navigation
+   =========================== */
+header {
+  text-align: center;
+  background: linear-gradient(to right, #0077b6, #90e0ef);
+  padding: 1.5rem;
+  color: #fff;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+header img {
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* FIXED NAV BAR */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999; /* stay above everything */
+  background: linear-gradient(to right, #0077b6, #90e0ef);
+  min-height: var(--nav-h);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  font-family: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  color: #fff;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ===========================
+   Section Containers
+   =========================== */
+main, aside, footer {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 1; /* ensures nav stays visually above */
+}
+
+/* ===========================
+   Links & Buttons
+   =========================== */
+a {
+  color: #0077b6;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #03045e;
+  text-decoration: underline;
+}
+
+button {
+  background: #0077b6;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(45deg, #0077b6, #03045e);
+}
+
+/* ===========================
+   Table Styling
+   =========================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+th {
+  background: #0077b6;
+  color: white;
+  text-transform: uppercase;
+  font-family: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+tr:nth-child(even) {
+  background: #f0f8ff;
+}
+
+/* ===========================
+   Contact Form Styling
+   =========================== */
+form {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-top: 1rem;
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-top: 0.8rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: "Source Sans 3", Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.9);
+  box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #0077b6;
+  box-shadow: 0 0 4px rgba(0, 119, 182, 0.4);
+}
+
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+legend {
+  font-weight: 600;
+  font-family: "Poppins", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+form button {
+  display: inline-block;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+footer {
+  font-size: 0.9rem;
+  text-align: center;
+  color: #555;
+}
